@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelX - Your Gateway to Amazing Adventures</title>
+    <meta
+      name="description"
+      content="Discover extraordinary travel experiences with TravelX. Book your dream vacation to exotic destinations around the world."
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <img
+              src="https://img.icons8.com/?size=100&id=pwpz1tqVnCQy&format=png&color=000000"
+            />
+            TravelX
+          </div>
+          <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="packages.html" class="nav-link">Packages</a>
+            <a href="destinations.html" class="nav-link">Destinations</a>
+            <a href="booking.html" class="nav-link">Booking</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="auth.html" class="nav-link" id="headerAuthLink">Login</a>
+          </nav>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <section class="hero-carousel">
+      <div class="carousel-container" id="carousel">
+        <div class="carousel-slide active">
+          <img
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1920"
+            alt="Beach Paradise"
+          />
+          <div class="carousel-content">
+            <h1>Discover Paradise</h1>
+            <p>Escape to pristine beaches and crystal-clear waters</p>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920"
+            alt="Mountain Adventure"
+          />
+          <div class="carousel-content">
+            <h1>Conquer New Heights</h1>
+            <p>Experience breathtaking mountain adventures and scenic trails</p>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1548013146-72479768bada?w=1920"
+            alt="Cultural Heritage"
+          />
+          <div class="carousel-content">
+            <h1>Explore Ancient Cultures</h1>
+            <p>Immerse yourself in rich history and timeless traditions</p>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=1920"
+            alt="City Adventures"
+          />
+          <div class="carousel-content">
+            <h1>City Adventures Await</h1>
+            <p>Discover vibrant cities and modern wonders around the world</p>
+          </div>
+        </div>
+        <div class="carousel-slide">
+          <img
+            src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920"
+            alt="Wildlife Safari"
+          />
+          <div class="carousel-content">
+            <h1>Wildlife Encounters</h1>
+            <p>Get up close with nature's most magnificent creatures</p>
+          </div>
+        </div>
+        <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+        <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+        <div class="carousel-dots" id="carouselDots"></div>
+      </div>
+    </section>
+
+    <!-- Popular Packages -->
+    <section class="section packages-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Popular Travel Packages</h2>
+          <p>
+            Discover our hand-picked selection of extraordinary travel
+            experiences
+          </p>
+        </div>
+        <div class="packages-grid" id="packagesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section testimonials-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>What Our Travelers Say</h2>
+          <p>
+            Real experiences from real adventurers who explored the world with
+            us
+          </p>
+        </div>
+        <div class="testimonials-grid" id="testimonialsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter-section">
+      <div class="container">
+        <div class="newsletter-box">
+          <h2>Subscribe to Our Newsletter</h2>
+          <p>
+            Get exclusive travel deals and destination updates delivered to your
+            inbox
+          </p>
+          <form id="newsletterForm" class="newsletter-form">
+            <input
+              type="email"
+              id="newsletterEmail"
+              placeholder="Enter your email address"
+              required
+            />
+            <button type="submit">Subscribe</button>
+          </form>
+          <div id="newsletterMessage" class="form-message"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Us</h3>
+            <p>
+              TravelX is your trusted travel partner, offering unforgettable
+              experiences and journeys to the world's most amazing destinations.
+              Let us make your travel dreams come true.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">📘</a>
+              <a href="#" aria-label="Instagram">📷</a>
+              <a href="#" aria-label="Twitter">🐦</a>
+              <a href="#" aria-label="Youtube">📺</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <nav class="footer-nav">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="packages.html">Packages</a>
+              <a href="destinations.html">Destinations</a>
+              <a href="booking.html">Booking</a>
+              <a href="contact.html">Contact</a>
+              <a href="auth.html" class="nav-link" id="authLink">Login</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <div class="contact-info">
+              <p>📞 +1 (555) 123-4567</p>
+              <p>✉️ info@TravelX.com</p>
+              <p>📍 123 Travel Street, INDIA 10001</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 TravelX. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

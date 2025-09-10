@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Travel Packages -</title>
+    <meta
+      name="description"
+      content="Browse our complete collection of carefully curated travel packages to destinations worldwide."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* packages.css - page specific styling (uses variables from style.css) */
+
+      .controls {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        margin: 18px 0 28px;
+      }
+
+      .search-wrap input {
+        width: 360px;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border: 1px solid #e6eef2;
+        font-size: 1rem;
+      }
+
+      .filter-wrap {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+
+      .filter-wrap select,
+      .filter-wrap input {
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid #e6eef2;
+        min-width: 130px;
+      }
+
+      .packages-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin-bottom: 36px;
+      }
+
+      @media (max-width: 1100px) {
+        .packages-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .search-wrap input {
+          width: 100%;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .packages-grid {
+          grid-template-columns: 1fr;
+        }
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+        .filter-wrap {
+          justify-content: space-between;
+          flex-wrap: wrap;
+        }
+      }
+
+      .package-card {
+        background: var(--white);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: var(--shadow-lg);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .package-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-xl);
+      }
+
+      .package-image {
+        position: relative;
+        height: 200px;
+        overflow: hidden;
+      }
+      .package-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .package-card:hover .package-image img {
+        transform: scale(1.06);
+      }
+
+      .package-price {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        background: var(--secondary);
+        color: #fff;
+        padding: 8px 12px;
+        border-radius: 18px;
+        font-weight: 700;
+      }
+
+      .package-body {
+        padding: 16px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .package-body h3 {
+        margin: 0;
+        font-size: 1.15rem;
+        color: var(--dark);
+      }
+      .package-body p {
+        margin: 0;
+        color: var(--gray);
+        font-size: 0.95rem;
+      }
+      .package-meta {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        color: var(--gray);
+        font-size: 0.9rem;
+        margin-top: 8px;
+      }
+
+      .card-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: auto;
+      }
+      .book-now {
+        background: var(--gradient-hero);
+        color: #fff;
+        border: none;
+        padding: 10px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 700;
+      }
+      .details-btn {
+        background: #fff;
+        border: 1px solid #e6eef2;
+        padding: 10px 12px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: var(--primary);
+      }
+
+      .wishlist-btn {
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        font-size: 18px;
+        color: var(--primary);
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 0;
+        color: var(--gray);
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.45);
+        z-index: 1200;
+      }
+      .modal-body {
+        background: var(--white);
+        width: min(900px, 96%);
+        border-radius: 12px;
+        padding: 20px;
+        box-shadow: var(--shadow-xl);
+        max-height: 92vh;
+        overflow: auto;
+      }
+      .modal.hide {
+        display: none !important;
+      }
+
+      .modal-grid {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 18px;
+      }
+      @media (max-width: 900px) {
+        .modal-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .itinerary {
+        background: #fafafa;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px dashed #e6eef2;
+        margin-top: 10px;
+        color: var(--gray);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 6px 10px;
+        background: #f1f8f7;
+        color: var(--accent);
+        border-radius: 20px;
+        font-weight: 600;
+        margin-right: 8px;
+        font-size: 0.9rem;
+      }
+
+      .rating {
+        display: inline-flex;
+        gap: 4px;
+        align-items: center;
+        color: var(--secondary);
+        font-weight: 700;
+      }
+
+      .small {
+        font-size: 0.9rem;
+        color: var(--gray);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <img
+              src="https://img.icons8.com/?size=100&id=pwpz1tqVnCQy&format=png&color=000000"
+            />
+            TravelX
+          </div>
+          <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="packages.html" class="nav-link">Packages</a>
+            <a href="destinations.html" class="nav-link">Destinations</a>
+            <a href="booking.html" class="nav-link">Booking</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="auth.html" class="nav-link" id="authLink">Login</a>
+          </nav>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Our Packages</h1>
+        <p>
+          Choose from curated travel packages — handpicked stays, experiences
+          and transfers.
+        </p>
+      </div>
+    </section>
+
+    <main class="section">
+      <div class="container">
+        <div class="controls">
+          <div class="search-wrap">
+            <input
+              id="searchInput"
+              placeholder="Search packages (e.g. Bali, Maldives)..."
+            />
+          </div>
+
+          <div class="filter-wrap">
+            <select id="sortSelect" title="Sort Packages">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="price-asc">Price: Low → High</option>
+              <option value="price-desc">Price: High → Low</option>
+              <option value="rating-desc">Rating: High → Low</option>
+            </select>
+
+            <input
+              id="minPrice"
+              placeholder="Min price (₹)"
+              inputmode="numeric"
+            />
+            <input
+              id="maxPrice"
+              placeholder="Max price (₹)"
+              inputmode="numeric"
+            />
+            <select id="nightsFilter" title="Filter by Nights">
+              <option value="">Any nights</option>
+              <option value="<=3">&le; 3 nights</option>
+              <option value="4-5">4 - 5 nights</option>
+              <option value=">=6">&ge; 6 nights</option>
+            </select>
+
+            <button id="clearFilters" class="submit-btn">Clear</button>
+          </div>
+        </div>
+
+        <div id="packagesGrid" class="packages-grid"></div>
+      </div>
+    </main>
+
+    <!-- Package Detail Modal -->
+    <div id="packageModal" class="modal hide" aria-hidden="true">
+      <div class="modal-body">
+        <button
+          id="modalClose"
+          class="submit-btn"
+          style="
+            float: right;
+            background: #fff;
+            color: var(--primary);
+            border: 1px solid #e2e8f0;
+          "
+        >
+          Close
+        </button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Us</h3>
+            <p>
+              TravelX is your trusted travel partner, offering unforgettable
+              experiences and journeys to the world's most amazing destinations.
+              Let us make your travel dreams come true.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">📘</a>
+              <a href="#" aria-label="Instagram">📷</a>
+              <a href="#" aria-label="Twitter">🐦</a>
+              <a href="#" aria-label="Youtube">📺</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <nav class="footer-nav">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="packages.html">Packages</a>
+              <a href="destinations.html">Destinations</a>
+              <a href="booking.html">Booking</a>
+              <a href="contact.html">Contact</a>
+              <a href="auth.html" class="nav-link" id="headerAuthLink">Login</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <div class="contact-info">
+              <p>📞 +1 (555) 123-4567</p>
+              <p>✉️ info@TravelX.com</p>
+              <p>📍 123 Travel Street, INDIA 10001</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2024 TravelX. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const $ = (s, ctx = document) => ctx.querySelector(s);
+      const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
+      const LS = {
+        wishlist: "wlx_wishlist",
+        current: "wlx_current_user",
+        bookings: "wlx_bookings",
+      };
+      function getJSON(k, f = []) {
+        try {
+          return JSON.parse(localStorage.getItem(k)) ?? f;
+        } catch (e) {
+          return f;
+        }
+      }
+      function setJSON(k, v) {
+        localStorage.setItem(k, JSON.stringify(v));
+      }
+
+      /* Data */
+      const PACKAGES = [
+        {
+          title: "Bali Escape",
+          price: "₹89,999",
+          nights: "3 Nights",
+          rating: 4.8,
+          location: "Bali, Indonesia",
+          img: "./images/bali.gif",
+        },
+        {
+          title: "Paris & Alps",
+          price: "₹1,49,999",
+          nights: "7 Nights",
+          rating: 4.9,
+          location: "France & Switzerland",
+          img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200",
+        },
+        {
+          title: "Tokyo Discovery",
+          price: "₹1,29,500",
+          nights: "5 Nights",
+          rating: 4.7,
+          location: "Tokyo, Japan",
+          img: "./images/tokyo.gif",
+        },
+        {
+          title: "Maldives Luxe",
+          price: "₹1,79,000",
+          nights: "4 Nights",
+          rating: 4.9,
+          location: "Maldives",
+          img: "./images/maldives.gif",
+        },
+        {
+          title: "Dubai Adventures",
+          price: "₹79,999",
+          nights: "5 Nights",
+          rating: 4.6,
+          location: "Dubai, UAE",
+          img: "./images/9b34.gif",
+        },
+        {
+          title: "Santorini Sunset",
+          price: "₹1,39,999",
+          nights: "6 Nights",
+          rating: 4.8,
+          location: "Greece",
+          img: "./images/santorini.gif",
+        },
+      ];
+
+      /* Utilities */
+      function slugify(s) {
+        return s
+          .toLowerCase()
+          .replace(/[^\w]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+      }
+      function parsePrice(p) {
+        if (!p) return 0;
+        const digits = p.replace(/[^\d]/g, "");
+        return Number(digits) || 0;
+      }
+
+      /* Render */
+      function renderGrid(list) {
+        const grid = $("#packagesGrid");
+        if (!grid) return;
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state">No packages found for your filters.</div>`;
+          return;
+        }
+        grid.innerHTML = list
+          .map((p) => {
+            const id = slugify(p.title);
+            const price = p.price;
+
+            // Special case: Santorini Sunset → use YouTube video instead of image
+            const media =
+              p.title === "Santorini Sunset"
+                ? `<iframe width="100%" height="100%" 
+          src="https://www.youtube.com/embed/twfdACE2eRM?autoplay=1&mute=1&loop=1&playlist=twfdACE2eRM&controls=0&modestbranding=1&rel=0" 
+          title="Santorini Sunset video"
+          frameborder="0" 
+          allow="autoplay; encrypted-media" 
+          style="width:100%;height:100%;border-radius:8px;object-fit:cover;">
+         </iframe>`
+                : `<img src="${p.img}" alt="${p.title}" loading="lazy" />`;
+
+            return `
+      <div class="package-card" data-id="${id}">
+        <div class="package-image">
+          ${media}
+          <div class="package-price">${price}</div>
+        </div>
+        <div class="package-body">
+          <h3>${p.title}</h3>
+          <p class="small">${p.location}</p>
+          <div class="package-meta">
+            <div class="tag">${p.nights}</div>
+            <div class="rating">★ ${p.rating}</div>
+          </div>
+          <p>${p.title} — a carefully curated trip including highlights of ${
+              p.location.split(",")[0]
+            }.</p>
+          <div class="card-actions">
+            <button class="book-now" data-id="${id}">Book Now</button>
+            <button class="details-btn" data-id="${id}">View Details</button>
+            <button title="Add to wishlist" class="wishlist-btn" data-id="${id}">♡</button>
+          </div>
+        </div>
+      </div>
+    `;
+          })
+          .join("");
+        // wire card actions
+        $$(".book-now").forEach((b) =>
+          b.addEventListener("click", (e) => {
+            const id = e.currentTarget.dataset.id;
+            location.href = `booking.html?package=${encodeURIComponent(id)}`;
+          })
+        );
+        $$(".details-btn").forEach((b) =>
+          b.addEventListener("click", (e) => {
+            const id = e.currentTarget.dataset.id;
+            openPackageModal(id);
+          })
+        );
+        $$(".wishlist-btn").forEach((b) =>
+          b.addEventListener("click", (e) => {
+            const id = e.currentTarget.dataset.id;
+            toggleWishlist(id, e.currentTarget);
+          })
+        );
+        updateWishlistUI();
+      }
+
+      /* Modal */
+      function openPackageModal(id) {
+        const pkg = PACKAGES.find((p) => slugify(p.title) === id);
+        if (!pkg) return;
+        const modal = $("#packageModal"),
+          content = $("#modalContent");
+        content.innerHTML = `
+    <div style="display:flex;gap:18px;align-items:flex-start" class="modal-grid">
+      <div>
+        <img src="${pkg.img}" alt="${pkg.title}" style="width:100%;height:320px;object-fit:cover;border-radius:8px" />
+        <h2 style="margin-top:12px">${pkg.title}</h2>
+        <div style="color:var(--gray);margin-bottom:8px">${pkg.location} • <span class="rating">★ ${pkg.rating}</span></div>
+        <p>${pkg.title} is a premium travel package offering curated experiences, comfortable stays and guided activities. Below is a sample itinerary.</p>
+        <div class="itinerary">
+          <strong>Sample itinerary:</strong>
+          <ol style="margin:8px 0 0 18px;">
+            <li>Arrival & transfer — welcome meeting</li>
+            <li>City highlights & guided tour</li>
+            <li>Leisure day / optional experience</li>
+            <li>Departure after breakfast</li>
+          </ol>
+        </div>
+        <div style="margin-top:12px">
+          <strong>What's included</strong>
+          <ul style="color:var(--gray);margin-top:8px">
+            <li>Accommodation as per package</li>
+            <li>Daily breakfast & selected meals</li>
+            <li>Transfers & local guided tours</li>
+          </ul>
+        </div>
+      </div>
+      <aside style="min-width:260px">
+        <div style="background:var(--white);padding:12px;border-radius:10px;box-shadow:var(--shadow-md)">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><strong>${pkg.price}</strong></div>
+            <div class="small">${pkg.nights}</div>
+          </div>
+          <div style="margin-top:10px">
+            <button id="modalBook" class="book-now" style="width:100%">Book This Package</button>
+          </div>
+          <div style="margin-top:10px">
+            <button id="modalWishlist" class="details-btn" style="width:100%">Add to Wishlist</button>
+          </div>
+          <div style="margin-top:14px;color:var(--gray);font-size:0.95rem">
+            <div><strong>Cancellation:</strong> Free up to 14 days (selected packages)</div>
+            <div style="margin-top:8px"><strong>Support:</strong> 24/7 helpline +91 98765 43210</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  `;
+        $("#modalBook").addEventListener("click", () => {
+          modal.classList.add("hide");
+          location.href = `booking.html?package=${encodeURIComponent(id)}`;
+        });
+        $("#modalWishlist").addEventListener("click", () => {
+          toggleWishlist(id, $("#modalWishlist"), true);
+        });
+        modal.classList.remove("hide");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      /* Modal close */
+      function closeModal() {
+        const modal = $("#packageModal");
+        if (!modal) return;
+        modal.classList.add("hide");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      /* Wishlist */
+      function toggleWishlist(id, btnEl, showMsg = false) {
+        const list = getJSON(LS.wishlist, []);
+        const exists = list.includes(id);
+        let newList;
+        if (exists) {
+          newList = list.filter((x) => x !== id);
+        } else {
+          newList = [id, ...list];
+        }
+        setJSON(LS.wishlist, newList);
+        updateWishlistUI();
+        if (showMsg)
+          alert(exists ? "Removed from wishlist" : "Added to wishlist");
+      }
+      function updateWishlistUI() {
+        const list = getJSON(LS.wishlist, []);
+        $$(".wishlist-btn").forEach((b) => {
+          b.textContent = list.includes(b.dataset.id) ? "♥" : "♡";
+          b.style.color = list.includes(b.dataset.id)
+            ? "var(--secondary)"
+            : "var(--primary)";
+        });
+      }
+
+      /* Filters & search */
+      function applyFilters() {
+        const q = $("#searchInput").value.trim().toLowerCase();
+        const sort = $("#sortSelect").value;
+        const minP = Number($("#minPrice").value.replace(/[^\d]/g, "") || 0);
+        const maxP = Number($("#maxPrice").value.replace(/[^\d]/g, "") || 0);
+        const nightsSel = $("#nightsFilter").value;
+
+        let result = PACKAGES.slice();
+
+        if (q) {
+          result = result.filter((p) =>
+            (p.title + " " + p.location).toLowerCase().includes(q)
+          );
+        }
+        if (minP) result = result.filter((p) => parsePrice(p.price) >= minP);
+        if (maxP) result = result.filter((p) => parsePrice(p.price) <= maxP);
+
+        if (nightsSel) {
+          result = result.filter((p) => {
+            const n = Number(p.nights.replace(/[^\d]/g, "") || 0);
+            if (nightsSel === "<=3") return n <= 3;
+            if (nightsSel === "4-5") return n >= 4 && n <= 5;
+            if (nightsSel === ">=6") return n >= 6;
+            return true;
+          });
+        }
+
+        if (sort === "price-asc")
+          result.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
+        else if (sort === "price-desc")
+          result.sort((a, b) => parsePrice(b.price) - parsePrice(a.price));
+        else if (sort === "rating-desc")
+          result.sort((a, b) => b.rating - a.rating);
+
+        renderGrid(result);
+      }
+
+      /* Wire controls */
+      function wireControls() {
+        $("#searchInput").addEventListener("input", applyFilters);
+        $("#sortSelect").addEventListener("change", applyFilters);
+        $("#minPrice").addEventListener("input", applyFilters);
+        $("#maxPrice").addEventListener("input", applyFilters);
+        $("#nightsFilter").addEventListener("change", applyFilters);
+        $("#clearFilters").addEventListener("click", () => {
+          $("#searchInput").value = "";
+          $("#sortSelect").value = "relevance";
+          $("#minPrice").value = "";
+          $("#maxPrice").value = "";
+          $("#nightsFilter").value = "";
+          applyFilters();
+        });
+        $("#modalClose").addEventListener("click", closeModal);
+        $("#packageModal").addEventListener("click", (e) => {
+          if (e.target === $("#packageModal")) closeModal();
+        });
+      }
+
+      /* Header / nav auth consistency */
+      function setupNav() {
+        const btn = $("#mobileMenuBtn"),
+          menu = $("#navMenu");
+        if (btn && menu)
+          btn.addEventListener("click", () => menu.classList.toggle("active"));
+        $$(".nav-link").forEach((a) => {
+          if (a.getAttribute("href") === "packages.html")
+            a.classList.add("active");
+          else a.classList.remove("active");
+        });
+        const auth = $("#authLink");
+        const cur = getJSON(LS.current, null);
+        if (auth) {
+          if (cur) {
+            auth.textContent = `Hi, ${cur.name.split(" ")[0]}`;
+            auth.classList.add("user");
+            auth.href = "#";
+            auth.addEventListener("click", (e) => {
+              e.preventDefault();
+              if (confirm("Log out?")) {
+                localStorage.removeItem("wlx_current_user");
+                location.reload();
+              }
+            });
+          } else {
+            auth.textContent = "Login";
+            auth.href = "auth.html";
+          }
+        }
+      }
+
+      /* Init */
+      document.addEventListener("DOMContentLoaded", () => {
+        setupNav();
+        renderGrid(PACKAGES);
+        wireControls();
+        document.getElementById("currentYear").textContent =
+          new Date().getFullYear();
+      });
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>

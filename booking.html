@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Your Adventure - TravelX</title>
+    <meta
+      name="description"
+      content="Book your dream vacation with TravelX Travel. Fill in the details to start your journey."
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* booking.css - page specific styles, relies on variables in style.css */
+      .booking-grid {
+        display: grid;
+        grid-template-columns: 1fr 360px;
+        gap: 28px;
+        align-items: start;
+      }
+
+      @media (max-width: 992px) {
+        .booking-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .form-container h2 {
+        font-size: 1.5rem;
+        color: var(--dark);
+      }
+
+      /* Quantity buttons */
+      .qty-btn {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        padding: 6px 10px;
+        font-size: 18px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      /* Modal */
+      .modal {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(2, 6, 23, 0.45);
+        z-index: 1200;
+      }
+      .modal-body {
+        background: var(--white);
+        padding: 24px;
+        border-radius: 12px;
+        width: min(520px, 94%);
+        box-shadow: var(--shadow-xl);
+      }
+      .modal.hide {
+        display: none !important;
+      }
+
+      /* small preview card */
+      #previewCard {
+        font-size: 0.95rem;
+      }
+
+      /* package preview styling inside previewCard */
+      .preview-title {
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+      .preview-detail {
+        color: var(--gray);
+        margin-bottom: 6px;
+      }
+
+      /* small form tweaks */
+      .form-group input,
+      .form-group select,
+      .form-group textarea {
+        border-radius: 8px;
+      }
+
+      /* booking confirmation (inline card) */
+      .booking-success {
+        background: linear-gradient(
+          90deg,
+          rgba(16, 185, 129, 0.08),
+          rgba(16, 185, 129, 0.02)
+        );
+        border: 1px solid rgba(16, 185, 129, 0.15);
+        padding: 14px;
+        border-radius: 12px;
+        color: var(--dark);
+        margin-top: 12px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* small accessibility */
+      /* input:invalid { box-shadow: none; border-color: var(--error); } */
+
+      /* smaller devices tweaks */
+      @media (max-width: 480px) {
+        .page-hero {
+          padding: 80px 12px 40px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <img
+              src="https://img.icons8.com/?size=100&id=pwpz1tqVnCQy&format=png&color=000000"
+            />
+            TravelX
+          </div>
+          <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="packages.html" class="nav-link">Packages</a>
+            <a href="destinations.html" class="nav-link">Destinations</a>
+            <a href="booking.html" class="nav-link">Booking</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="auth.html" class="nav-link" id="headerAuthLink">Login</a>
+          </nav>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <!-- Page Title -->
+    <section class="page-hero">
+      <div class="container">
+        <h1>Book Your Trip</h1>
+        <p>
+          Tell us about your travel plans — we’ll handle the rest. Fill the form
+          to confirm your booking.
+        </p>
+      </div>
+    </section>
+
+    <!-- Booking content -->
+    <main class="section">
+      <div class="container booking-grid">
+        <!-- LEFT: Booking Form -->
+        <div>
+          <div class="form-container">
+            <h2 style="margin-bottom: 18px">Traveler & Booking Details</h2>
+
+            <form id="bookingForm" novalidate>
+              <!-- Personal -->
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  placeholder="Your full name"
+                  required
+                />
+                <span class="error-message" id="err-name"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="email">Email *</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    placeholder="you@example.com"
+                    required
+                  />
+                  <span class="error-message" id="err-email"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="phone">Phone *</label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    placeholder="+91XXXXXXXXXX"
+                    required
+                  />
+                  <span class="error-message" id="err-phone"></span>
+                </div>
+              </div>
+
+              <!-- Travel details -->
+              <div class="form-group">
+                <label for="destination">Destination *</label>
+                <select id="destination" name="destination" required></select>
+                <span class="error-message" id="err-destination"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="packageSelect">Package *</label>
+                <select
+                  id="packageSelect"
+                  name="packageSelect"
+                  required
+                ></select>
+                <small
+                  id="packageHint"
+                  style="display: block; margin-top: 6px; color: var(--gray)"
+                ></small>
+                <span class="error-message" id="err-package"></span>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="startDate">Start Date *</label>
+                  <input id="startDate" name="startDate" type="date" required />
+                  <span class="error-message" id="err-startDate"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="endDate">End Date *</label>
+                  <input id="endDate" name="endDate" type="date" required />
+                  <span class="error-message" id="err-endDate"></span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label>Number of People *</label>
+                <div style="display: flex; gap: 10px; align-items: center">
+                  <button type="button" class="qty-btn" id="decPeople">
+                    -
+                  </button>
+                  <input
+                    id="numberOfPeople"
+                    name="numberOfPeople"
+                    type="number"
+                    value="1"
+                    min="1"
+                    style="width: 80px; text-align: center"
+                    required
+                  />
+                  <button type="button" class="qty-btn" id="incPeople">
+                    +
+                  </button>
+                </div>
+                <span class="error-message" id="err-people"></span>
+              </div>
+
+              <!-- Accommodation -->
+              <div
+                style="
+                  margin-top: 12px;
+                  font-weight: 600;
+                  color: var(--dark);
+                  margin-bottom: 8px;
+                "
+              >
+                Accommodation Preferences
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="roomType">Room Type</label>
+                  <select id="roomType" name="roomType">
+                    <option>Standard</option>
+                    <option>Deluxe</option>
+                    <option>Suite</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="mealPlan">Meal Plan</label>
+                  <select id="mealPlan" name="mealPlan">
+                    <option>Room only</option>
+                    <option>Breakfast</option>
+                    <option>Half board (breakfast + dinner)</option>
+                    <option>Full board (all meals)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="bedType">Bed Type</label>
+                  <select id="bedType" name="bedType">
+                    <option>Double</option>
+                    <option>Twin</option>
+                    <option>Single</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="rooms">Rooms</label>
+                  <input
+                    id="rooms"
+                    name="rooms"
+                    type="number"
+                    value="1"
+                    min="1"
+                  />
+                </div>
+              </div>
+
+              <!-- Transport & Arrival -->
+              <div
+                style="
+                  margin-top: 12px;
+                  font-weight: 600;
+                  color: var(--dark);
+                  margin-bottom: 8px;
+                "
+              >
+                Transport & Arrival
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="transportMode">Transport Mode</label>
+                  <select id="transportMode" name="transportMode">
+                    <option>Flight</option>
+                    <option>Train</option>
+                    <option>Bus</option>
+                    <option>Self drive</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="flightNumber"
+                    >Flight / Train No. (optional)</label
+                  >
+                  <input
+                    id="flightNumber"
+                    name="flightNumber"
+                    type="text"
+                    placeholder="AI-123 / 12345"
+                  />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="arrivalTime">Arrival Time (optional)</label>
+                  <input id="arrivalTime" name="arrivalTime" type="time" />
+                </div>
+                <div class="form-group">
+                  <label for="departureTime">Departure Time (optional)</label>
+                  <input id="departureTime" name="departureTime" type="time" />
+                </div>
+              </div>
+
+              <!-- Extras and special requests -->
+              <div
+                style="
+                  margin-top: 12px;
+                  font-weight: 600;
+                  color: var(--dark);
+                  margin-bottom: 8px;
+                "
+              >
+                Extras & Requests
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-wrap: wrap;
+                  gap: 12px;
+                  margin-bottom: 12px;
+                "
+              >
+                <label
+                  ><input type="checkbox" id="airportTransfer" /> Airport
+                  transfer</label
+                >
+                <label
+                  ><input type="checkbox" id="travelInsurance" /> Travel
+                  insurance</label
+                >
+                <label
+                  ><input type="checkbox" id="privateGuide" /> Private
+                  guide</label
+                >
+                <label
+                  ><input type="checkbox" id="wheelchair" /> Special
+                  assistance</label
+                >
+              </div>
+
+              <div class="form-group">
+                <label for="specialRequests"
+                  >Special Requests (max 500 chars)</label
+                >
+                <textarea
+                  id="specialRequests"
+                  maxlength="500"
+                  rows="4"
+                  placeholder="Dietary requests, mobility requirements, celebration notes..."
+                ></textarea>
+                <div class="char-count" id="specialRequestsCount">0 / 500</div>
+              </div>
+
+              <div
+                style="
+                  display: flex;
+                  gap: 12px;
+                  margin-top: 18px;
+                  align-items: center;
+                "
+              >
+                <button
+                  type="submit"
+                  class="submit-btn"
+                  id="booking-form-submit"
+                >
+                  Confirm Booking
+                </button>
+                <button
+                  type="button"
+                  id="saveDraftBtn"
+                  class="submit-btn"
+                  style="
+                    background: #fff;
+                    color: var(--primary);
+                    border: 1px solid #e2e8f0;
+                  "
+                >
+                  Save Draft
+                </button>
+              </div>
+              <div
+                id="bookingMessage"
+                class="form-message"
+                style="margin-top: 14px"
+              ></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- RIGHT: Assistance, summary & quick info -->
+        <aside>
+          <div
+            class="form-container"
+            style="background: linear-gradient(180deg, #ffffff, #f8fafc)"
+          >
+            <h3>Need immediate assistance?</h3>
+            <p style="color: var(--gray)">
+              Call our 24/7 booking helpline or request a callback.
+            </p>
+            <div
+              style="
+                margin: 12px 0;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+              "
+            >
+              <a
+                href="tel:+919876543210"
+                class="book-btn"
+                style="text-align: center; background: var(--primary)"
+                >Call +91 98765 43210</a
+              >
+              <a
+                href="mailto:info@travelx.example"
+                class="book-btn"
+                style="
+                  text-align: center;
+                  background: var(--white);
+                  color: var(--primary);
+                  border: 1px solid #e2e8f0;
+                "
+                >Email Support</a
+              >
+              <button
+                id="requestCallbackBtn"
+                class="book-btn"
+                style="background: var(--secondary); color: #fff"
+              >
+                Request Callback
+              </button>
+            </div>
+
+            <hr
+              style="
+                margin: 18px 0;
+                border: none;
+                border-top: 1px solid #eef6f8;
+              "
+            />
+
+            <div id="packagePreview" style="display: none">
+              <h4>Package Preview</h4>
+              <div
+                id="previewCard"
+                style="
+                  padding: 10px;
+                  border-radius: 12px;
+                  background: var(--white);
+                  box-shadow: var(--shadow-md);
+                "
+              ></div>
+            </div>
+
+            <div style="margin-top: 18px">
+              <h4>Booking Policies</h4>
+              <ul style="color: var(--gray); line-height: 1.6">
+                <li>Full payment required to confirm most packages.</li>
+                <li>Free cancellation up to 14 days for selected packages.</li>
+                <li>For group bookings (10+), contact us for special rates.</li>
+              </ul>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Request Callback Modal -->
+    <div id="callbackModal" class="modal hide" aria-hidden="true">
+      <div class="modal-body">
+        <h3>Request a Callback</h3>
+        <p>
+          Tell us your preferred time and number, and our team will call you
+          back.
+        </p>
+        <div class="form-group">
+          <label for="cbPhone">Phone *</label>
+          <input id="cbPhone" type="tel" placeholder="+91XXXXXXXXXX" />
+        </div>
+        <div class="form-group">
+          <label for="cbTime">Preferred time</label>
+          <input id="cbTime" type="datetime-local" />
+        </div>
+        <div style="display: flex; gap: 10px; margin-top: 12px">
+          <button id="cbSubmit" class="book-btn">Request</button>
+          <button
+            id="cbCancel"
+            class="submit-btn"
+            style="
+              background: #fff;
+              color: var(--primary);
+              border: 1px solid #e2e8f0;
+            "
+          >
+            Cancel
+          </button>
+        </div>
+        <div id="cbMessage" class="form-message" style="margin-top: 12px"></div>
+      </div>
+    </div>
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Us</h3>
+            <p>
+              TravelX is your trusted travel partner, offering unforgettable
+              experiences and journeys to the world's most amazing destinations.
+              Let us make your travel dreams come true.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">📘</a>
+              <a href="#" aria-label="Instagram">📷</a>
+              <a href="#" aria-label="Twitter">🐦</a>
+              <a href="#" aria-label="Youtube">📺</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <nav class="footer-nav">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="packages.html">Packages</a>
+              <a href="destinations.html">Destinations</a>
+              <a href="booking.html">Booking</a>
+              <a href="contact.html">Contact</a>
+              <a href="auth.html" class="nav-link" id="authLink">Login</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <div class="contact-info">
+              <p>📞 +1 (555) 123-4567</p>
+              <p>✉️ info@TravelX.com</p>
+              <p>📍 123 Travel Street, INDIA 10001</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 TravelX. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+    <script src="script.js"></script>
+    <script>
+      /* booking.js - Booking page logic (self-contained) */
+
+      /* Helpers */
+      // const $ = (s, ctx = document) => ctx.querySelector(s);
+      // const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
+      // const LS = {
+      //   bookings: "wlx_bookings",
+      //   current: "wlx_current_user",
+      //   newsletter: "wlx_newsletter",
+      //   contact: "wlx_contacts",
+      // };
+      /* Data: India destinations & packages (only India-focused) */
+      const PACKAGES = [
+        {
+          title: "Bali Escape",
+          price: "₹89,999",
+          nights: "6 Nights",
+          rating: 4.8,
+          location: "Bali, Indonesia",
+          img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=1200",
+        },
+        {
+          title: "Paris & Alps",
+          price: "₹1,49,999",
+          nights: "7 Nights",
+          rating: 4.9,
+          location: "France & Switzerland",
+          img: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=1200",
+        },
+        {
+          title: "Tokyo Discovery",
+          price: "₹1,29,500",
+          nights: "5 Nights",
+          rating: 4.7,
+          location: "Tokyo, Japan",
+          img: "https://images.unsplash.com/photo-1549693578-d683be217e58?w=1200",
+        },
+        {
+          title: "Maldives Luxe",
+          price: "₹1,79,000",
+          nights: "4 Nights",
+          rating: 4.9,
+          location: "Maldives",
+          img: "https://images.unsplash.com/photo-1505764706515-aa95265c5abc?w=1200",
+        },
+        {
+          title: "Dubai Adventures",
+          price: "₹79,999",
+          nights: "5 Nights",
+          rating: 4.6,
+          location: "Dubai, UAE",
+          img: "https://images.unsplash.com/photo-1505739773365-ea9a6a4a1ebd?auto=format&fit=crop&w=1920&q=90",
+        },
+        {
+          title: "Santorini Sunset",
+          price: "₹1,39,999",
+          nights: "6 Nights",
+          rating: 4.8,
+          location: "Greece",
+          img: "https://images.unsplash.com/photo-1505739675895-87a5f5b9b7d9?w=1200",
+        },
+      ];
+
+      const DESTINATIONS = [
+        {
+          title: "Bali",
+          location: "Indonesia",
+          rating: 4.8,
+          img: "https://images.unsplash.com/photo-1526772662000-3f88f10405ff?w=1200",
+          desc: "Temples, beaches, and hidden waterfalls.",
+        },
+        {
+          title: "Paris",
+          location: "France",
+          rating: 4.9,
+          img: "https://images.unsplash.com/photo-1461319805560-d7d0d4a38b6c?w=1200",
+          desc: "Art, fashion and croissants for days.",
+        },
+        {
+          title: "Kyoto",
+          location: "Japan",
+          rating: 4.7,
+          img: "https://images.unsplash.com/photo-1545569341-9eb8b30979d5?w=1200",
+          desc: "Shrines, gardens, and tea ceremonies.",
+        },
+        {
+          title: "Santorini",
+          location: "Greece",
+          rating: 4.8,
+          img: "https://images.unsplash.com/photo-1505739773434-c7c2972b99d7?w=1200",
+          desc: "White-washed villages and sunsets.",
+        },
+        {
+          title: "Maasai Mara",
+          location: "Kenya",
+          rating: 4.6,
+          img: "https://images.unsplash.com/photo-1497979410514-7c58b6b3eaa1?w=1200",
+          desc: "Big Five safaris and golden savannahs.",
+        },
+        {
+          title: "Reykjavík",
+          location: "Iceland",
+          rating: 4.7,
+          img: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200",
+          desc: "Northern Lights and hot springs.",
+        },
+      ];
+
+      /* DOM refs */
+      const destinationEl = $("#destination");
+      const packageEl = $("#packageSelect");
+      const packageHint = $("#packageHint");
+      const previewCard = $("#previewCard");
+      const packagePreviewWrap = $("#packagePreview");
+      const bookingForm = $("#bookingForm");
+      const bookingMessage = $("#bookingMessage");
+      const saveDraftBtn = $("#saveDraftBtn");
+      const decPeople = $("#decPeople"),
+        incPeople = $("#incPeople"),
+        peopleInput = $("#numberOfPeople");
+      const specialRequests = $("#specialRequests"),
+        specialCount = $("#specialRequestsCount");
+      const requestCallbackBtn = $("#requestCallbackBtn"),
+        callbackModal = $("#callbackModal");
+      const cbPhone = $("#cbPhone"),
+        cbTime = $("#cbTime"),
+        cbSubmit = $("#cbSubmit"),
+        cbCancel = $("#cbCancel"),
+        cbMessage = $("#cbMessage");
+
+      document.addEventListener("DOMContentLoaded", () => {
+        setupHeader();
+        populateSelects();
+        wireUi();
+        preselectFromQuery();
+        document.getElementById("currentYear").textContent =
+          new Date().getFullYear();
+      });
+
+      /* Header & nav toggle */
+      function setupHeader() {
+        const btn = $("#mobileMenuBtn"),
+          menu = $("#navMenu");
+        if (btn && menu)
+          btn.addEventListener("click", () => menu.classList.toggle("active"));
+        // Set active link
+        $$(".nav-link").forEach((a) => {
+          if (location.pathname.endsWith(a.getAttribute("href")))
+            a.classList.add("active");
+        });
+        // Auth link text
+        const auth = $("#authLink");
+        const user = getJSON(LS.current, null);
+        if (auth) {
+          if (user) {
+            auth.textContent = `Hi, ${user.name.split(" ")[0]}`;
+            auth.classList.add("user");
+            auth.href = "#";
+            auth.addEventListener("click", (e) => {
+              e.preventDefault();
+              if (confirm("Log out?")) {
+                localStorage.removeItem(LS.current);
+                location.reload();
+              }
+            });
+          } else {
+            auth.textContent = "Login";
+            auth.href = "auth.html";
+          }
+        }
+      }
+
+      /* Fill destinations & packages */
+      function populateSelects() {
+        // destinations
+        destinationEl.innerHTML =
+          `<option value="">-- Select destination --</option>` +
+          DESTINATIONS.map(
+            (d) => `<option value="${d.id}">${d.title}</option>`
+          ).join("");
+        // packages
+        packageEl.innerHTML =
+          `<option value="">-- Select package --</option>` +
+          PACKAGES.map(
+            (p) =>
+              `<option value="${p.id}" data-dest="${p.dest}" data-price="${p.price}" data-nights="${p.nights}">${p.title} — ${p.price}</option>`
+          ).join("");
+      }
+
+      /* UI wiring */
+      function wireUi() {
+        // package preview on change
+        packageEl.addEventListener("change", (e) => {
+          const pid = packageEl.value;
+          if (!pid) {
+            packagePreviewWrap.style.display = "none";
+            return;
+          }
+          const p = PACKAGES.find((x) => x.id === pid);
+          if (!p) {
+            packagePreviewWrap.style.display = "none";
+            return;
+          }
+          packagePreviewWrap.style.display = "block";
+          previewCard.innerHTML = `
+      <div class="preview-title">${p.title}</div>
+      <div class="preview-detail">${p.desc}</div>
+      <div style="display:flex;gap:10px;margin-top:8px;"><strong>${p.price}</strong><span style="color:var(--gray)">${p.nights}</span></div>
+    `;
+          // auto select destination if blank
+          if (!destinationEl.value) destinationEl.value = p.dest;
+        });
+
+        // people incre/decr
+        incPeople.addEventListener("click", () => {
+          peopleInput.value = Math.max(1, Number(peopleInput.value || 1) + 1);
+        });
+        decPeople.addEventListener("click", () => {
+          peopleInput.value = Math.max(1, Number(peopleInput.value || 1) - 1);
+        });
+
+        // char counter
+        specialRequests.addEventListener("input", () => {
+          specialCount.textContent = `${specialRequests.value.length} / 500`;
+        });
+
+        // Save draft
+        saveDraftBtn.addEventListener("click", () => {
+          const draft = gatherForm(false);
+          if (!draft) {
+            bookingMessage.textContent =
+              "Please enter a name and email to save a draft.";
+            bookingMessage.className = "form-message error";
+            return;
+          }
+          setJSON("wlx_booking_draft", draft);
+          bookingMessage.textContent =
+            "Draft saved in your browser. You can continue later.";
+          bookingMessage.className = "form-message";
+          bookingMessage.classList.add("success");
+        });
+
+        // Request callback modal
+        requestCallbackBtn.addEventListener("click", () => openModal());
+        cbCancel.addEventListener("click", () => closeModal());
+        cbSubmit.addEventListener("click", () => {
+          const phone = cbPhone.value.trim();
+          if (!phone || !/^\+?\d{7,15}$/.test(phone)) {
+            cbMessage.textContent = "Enter a valid phone number.";
+            cbMessage.className = "form-message error";
+            return;
+          }
+          // save callback request
+          const list = getJSON(LS.contact, []);
+          list.push({
+            phone,
+            at: cbTime.value || null,
+            createdAt: new Date().toISOString(),
+          });
+          setJSON(LS.contact, list);
+          cbMessage.textContent =
+            "Request received — our team will call you shortly.";
+          cbMessage.className = "form-message success";
+          setTimeout(() => closeModal(), 1200);
+        });
+
+        // booking submit
+        bookingForm.addEventListener("submit", (e) => {
+          console.log("started form submission");
+          e.preventDefault();
+          bookingMessage.textContent = "";
+          bookingMessage.className = "form-message";
+          const payload = gatherForm(true);
+          if (!payload) return; // gatherForm shows errors
+          // persist
+          const list = getJSON(LS.bookings, []);
+          list.push(payload);
+          setJSON(LS.bookings, list);
+          // show success
+          bookingMessage.innerHTML = `<div class="booking-success"><strong>Booking confirmed — ID: ${payload.bookingId}</strong><div style="margin-top:6px;color:var(--gray)">We sent an itinerary to ${payload.userEmail} (simulated).</div></div>`;
+          bookingMessage.className = "form-message success";
+          bookingForm.reset();
+          specialCount.textContent = "0 / 500";
+          packagePreviewWrap.style.display = "none";
+          // optionally open a printable summary
+          setTimeout(() => {
+            showBookingSummary(payload);
+          }, 250);
+        });
+
+        // date min setup
+        const today = new Date().toISOString().slice(0, 10);
+        $("#startDate").setAttribute("min", today);
+        $("#endDate").setAttribute("min", today);
+      }
+
+      /* Gather & validate form data. If validate==true do validation and show errors.
+   Returns booking object on success or null on error/drafts. */
+      function gatherForm(validate = true) {
+        // clear error messages
+        $$(".error-message").forEach((el) => (el.textContent = ""));
+        const name = $("#name").value.trim();
+        const email = $("#email").value.trim();
+        const phone = $("#phone").value.trim();
+        const destination = $("#destination").value;
+        const packageId = $("#packageSelect").value;
+        const startDate = $("#startDate").value;
+        const endDate = $("#endDate").value;
+        const numberOfPeople = Number($("#numberOfPeople").value || 1);
+        const roomType = $("#roomType").value;
+        const mealPlan = $("#mealPlan").value;
+        const bedType = $("#bedType").value;
+        const rooms = Number($("#rooms").value || 1);
+        const transportMode = $("#transportMode").value;
+        const flightNumber = $("#flightNumber").value.trim();
+        const arrivalTime = $("#arrivalTime").value;
+        const departureTime = $("#departureTime").value;
+        const airportTransfer = $("#airportTransfer").checked;
+        const travelInsurance = $("#travelInsurance").checked;
+        const privateGuide = $("#privateGuide").checked;
+        const wheelchair = $("#wheelchair").checked;
+        const specialRequestsVal = $("#specialRequests").value.trim();
+
+        if (!validate) {
+          // used for save-draft; minimal fields required
+          if (!name || !email) return null;
+        }
+
+        // validation
+        let ok = true;
+        if (!name) {
+          $("#err-name").textContent = "Full name is required.";
+          ok = false;
+        }
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          $("#err-email").textContent = "Valid email required.";
+          ok = false;
+        }
+        if (!phone || !/^\+?\d{7,15}$/.test(phone)) {
+          $("#err-phone").textContent = "Valid phone required.";
+          ok = false;
+        }
+        if (!destination) {
+          $("#err-destination").textContent = "Select a destination.";
+          ok = false;
+        }
+        if (!packageId) {
+          $("#err-package").textContent = "Choose a package.";
+          ok = false;
+        }
+        if (!startDate) {
+          $("#err-startDate").textContent = "Start date required.";
+          ok = false;
+        }
+        if (!endDate) {
+          $("#err-endDate").textContent = "End date required.";
+          ok = false;
+        }
+        if (startDate && endDate && new Date(startDate) > new Date(endDate)) {
+          $("#err-endDate").textContent = "End date must be after start date.";
+          ok = false;
+        }
+        if (!Number.isFinite(numberOfPeople) || numberOfPeople < 1) {
+          $("#err-people").textContent = "Enter at least 1 person.";
+          ok = false;
+        }
+
+        if (!ok) {
+          bookingMessage.textContent =
+            "Please fix the errors above and try again.";
+          bookingMessage.className = "form-message error";
+          return null;
+        }
+
+        // Prepare payload
+        const pkg = PACKAGES.find((p) => p.id === packageId) || {};
+        const user = getJSON(LS.current, null);
+        const userEmail = user ? user.email : email;
+
+        const payload = {
+          bookingId: `WLX-${Date.now().toString(36).slice(-7).toUpperCase()}`,
+          userEmail,
+          name,
+          phone,
+          destination,
+          packageId,
+          packageTitle: pkg.title || "",
+          packagePrice: pkg.price || "",
+          startDate,
+          endDate,
+          numberOfPeople,
+          rooms,
+          roomType,
+          mealPlan,
+          bedType,
+          transportMode,
+          flightNumber,
+          arrivalTime,
+          departureTime,
+          extras: {
+            airportTransfer,
+            travelInsurance,
+            privateGuide,
+            wheelchair,
+          },
+          specialRequests: specialRequestsVal,
+          createdAt: new Date().toISOString(),
+        };
+        return payload;
+      }
+
+      /* Show booking summary modal (simple inline card) */
+      function showBookingSummary(payload) {
+        const summaryHtml = `
+    <div style="padding:12px;border-radius:10px;background:var(--white);box-shadow:var(--shadow-md)">
+      <h3 style="margin:0 0 8px">Booking Summary</h3>
+      <div style="color:var(--gray);margin-bottom:8px">ID: <strong>${
+        payload.bookingId
+      }</strong></div>
+      <div style="margin-bottom:6px"><strong>${
+        payload.packageTitle
+      }</strong> — ${payload.packagePrice}</div>
+      <div style="color:var(--gray);margin-bottom:6px">${payload.startDate} → ${
+          payload.endDate
+        } • ${payload.numberOfPeople} person(s)</div>
+      <div style="margin-top:8px;color:var(--gray)">${
+        payload.specialRequests ? payload.specialRequests : ""
+      }</div>
+      <div style="margin-top:12px;display:flex;gap:8px">
+        <button class="book-btn" id="downloadJsonBtn">Download JSON</button>
+        <button class="submit-btn" id="closeSummary">Close</button>
+      </div>
+    </div>
+  `;
+        bookingMessage.insertAdjacentHTML("afterend", summaryHtml);
+        const dl = $("#downloadJsonBtn"),
+          close = $("#closeSummary");
+        dl.addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(payload, null, 2)], {
+            type: "application/json",
+          });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = `${payload.bookingId}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+        close.addEventListener("click", () => {
+          close.parentElement.parentElement.remove();
+        });
+      }
+
+      /* Modal helpers */
+      function openModal() {
+        callbackModal.classList.remove("hide");
+        callbackModal.setAttribute("aria-hidden", "false");
+      }
+      function closeModal() {
+        callbackModal.classList.add("hide");
+        callbackModal.setAttribute("aria-hidden", "true");
+        cbMessage.textContent = "";
+        cbPhone.value = "";
+        cbTime.value = "";
+      }
+
+      /* Preselect package from query string ?package=... */
+      function preselectFromQuery() {
+        const params = new URLSearchParams(location.search);
+        const pkg = params.get("package");
+        if (pkg) {
+          const opt = $(`#packageSelect option[value="${pkg}"]`);
+          if (opt) {
+            packageEl.value = pkg;
+            packageEl.dispatchEvent(new Event("change"));
+            packageEl.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      }
+    </script>
+  </body>
+</html>

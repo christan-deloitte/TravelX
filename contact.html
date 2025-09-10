@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - TravelX Travel</title>
+  <meta name="description" content="Contact TravelX Travel for bookings, support, and partnership inquiries.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* contact.css - page specific styles (uses variables from style.css) */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 992px) {
+  .contact-grid { grid-template-columns: 1fr; }
+}
+
+.info-card {
+  background: var(--white);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
+}
+
+.faq-list .faq-item {
+  border-bottom: 1px solid #f1f5f9;
+  padding: 12px 0;
+}
+
+.faq-q {
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: var(--dark);
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.32s ease;
+  color: var(--gray);
+  margin-top: 8px;
+  line-height: 1.6;
+}
+
+.faq-item.open .faq-a { max-height: 500px; }
+
+.faq-toggle {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #f8fafc;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--primary);
+}
+
+.map-placeholder {
+  height: 200px;
+  background: linear-gradient(180deg, #e6f6f6, #f8fafc);
+  border-radius: 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding: 16px;
+  color:var(--dark);
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background: rgba(2,6,23,0.45);
+  z-index: 1200;
+}
+.modal-body {
+  background: var(--white);
+  padding: 20px;
+  border-radius: 12px;
+  width: min(560px, 94%);
+  box-shadow: var(--shadow-xl);
+}
+.modal.hide { display:none !important; }
+
+/* small tweaks */
+#contactForm .form-group input,
+#contactForm .form-group select,
+#contactForm .form-group textarea {
+  border-radius: 8px;
+}
+
+/* char counter */
+.char-count { text-align: right; color:var(--gray); font-size: 0.9rem; margin-top:6px; }
+
+/* contact success */
+.form-message.success { display:block; background: #10b98110; color:var(--success); border:1px solid var(--success); padding:10px; border-radius:8px; }
+.form-message.error { display:block; background: #ef444420; color:var(--error); border:1px solid var(--error); padding:10px; border-radius:8px; }
+
+/* faq search highlight */
+.faq-highlight { background: linear-gradient(90deg,#fff3cd,#fff); padding:4px 6px; border-radius:6px; }
+
+/* small screens */
+@media (max-width: 480px) {
+  .page-hero { padding: 80px 12px 40px; }
+  /* .map-placeholder { height: 160px; } */
+}
+
+  </style>
+</head>
+<body>
+<!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="nav-wrapper">
+          <div class="logo">
+            <img
+              src="https://img.icons8.com/?size=100&id=pwpz1tqVnCQy&format=png&color=000000"
+            />
+            TravelX
+          </div>
+          <nav class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="packages.html" class="nav-link">Packages</a>
+            <a href="destinations.html" class="nav-link">Destinations</a>
+            <a href="booking.html" class="nav-link">Booking</a>
+            <a href="contact.html" class="nav-link">Contact</a>
+            <a href="auth.html" class="nav-link" id="authLink">Login</a>
+          </nav>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Contact Us</h1>
+      <p>We're here to help — reach our support team for bookings, custom packages, and travel guidance.</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="section">
+    <div class="container contact-grid">
+      <!-- Left column: Contact form -->
+      <div>
+        <div class="form-container">
+          <h2>Send us a message</h2>
+          <p style="color:var(--gray);margin-bottom:18px">Got a quick question or need help planning? Fill the form and we'll respond shortly.</p>
+
+          <form id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cname">Full name *</label>
+                <input id="cname" name="cname" type="text" placeholder="Your name" required />
+                <span class="error-message" id="err-cname"></span>
+              </div>
+              <div class="form-group">
+                <label for="cemail">Email *</label>
+                <input id="cemail" name="cemail" type="email" placeholder="you@example.com" required />
+                <span class="error-message" id="err-cemail"></span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="cphone">Phone *</label>
+                <input id="cphone" name="cphone" type="tel" placeholder="+91XXXXXXXXXX" required />
+                <span class="error-message" id="err-cphone"></span>
+              </div>
+              <div class="form-group">
+                <label for="subject">Subject *</label>
+                <select id="subject" name="subject" required>
+                  <option value="">-- Choose subject --</option>
+                  <option>Booking help</option>
+                  <option>Change or cancellation</option>
+                  <option>Group booking</option>
+                  <option>Corporate enquiry</option>
+                  <option>Feedback</option>
+                  <option>Other</option>
+                </select>
+                <span class="error-message" id="err-subject"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message *</label>
+              <textarea id="message" name="message" rows="6" maxlength="1000" placeholder="Write your question or message..."></textarea>
+              <div class="char-count" id="msgCount">0 / 1000</div>
+              <span class="error-message" id="err-message"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="preferredContact">Preferred contact method</label>
+                <select id="preferredContact">
+                  <option>Email</option>
+                  <option>Phone</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="attach">Attach file (optional)</label>
+                <input id="attach" type="file" accept=".pdf,.jpg,.png,.docx" />
+                <div id="attachName" style="margin-top:6px;color:var(--gray);font-size:0.9rem"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+              <button type="submit" class="submit-btn">Send Message</button>
+              <button type="button" id="requestCallbackBtn" class="submit-btn" >Request Callback</button>
+              <button type="button" id="clearForm" class="submit-btn">Clear all Fields</button>
+            </div>
+
+            <div id="contactMessage" class="form-message" style="margin-top:14px"></div>
+          </form>
+        </div>
+
+       
+      </div>
+
+      <!-- Right column: Office info, map, quick contact -->
+      <aside>
+        <div class="form-container">
+          <h3>Office & Contact Info</h3>
+
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:10px">
+            <div class="info-card">
+              <div>
+                <strong>Head Office — New York</strong>
+                <div class="info-sub">123 Travel Street, NY 10001</div>
+              </div>
+              <div style="margin-top:10px;display:flex;gap:8px">
+                <button class="submit-btn" id="copyAddress">Copy address</button>
+               </div>
+            </div>
+
+           
+
+            <div class="info-card">
+              <strong>Office Hours</strong>
+              <div class="info-sub">Mon — Sat: 09:30 — 18:30</div>
+              <div id="officeStatus" style="margin-top:6px;font-weight:700"></div>
+            </div>
+          </div>
+
+          <hr style="margin:18px 0;border:none;border-top:1px solid #eef6f8" />
+
+          <h4>Quick Contact</h4>
+          <p style="color:var(--gray)">Fast actions for immediate help</p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+            <a href="tel:+919876543210" class="book-btn" style="display:inline-block">Call Now</a>
+            <a href="mailto:info@travelx.com" class="book-btn" style="display:inline-block;background:#fff;color:var(--primary);border:1px solid #e2e8f0">Email</a>
+            <button id="whatsappBtn" class="book-btn" style="display:inline-block;background:#25D366">WhatsApp</button>
+          </div>
+
+          <hr style="margin:18px 0;border:none;border-top:1px solid #eef6f8" />
+
+          <!-- <h4>Map</h4>
+          <div class="map-placeholder" id="mapPlaceholder">
+            <div class="map-content">
+              <div class="map-icon">🗺️</div>
+              <div>Map preview not available in this demo — click Get Directions for Google Maps.</div>
+            </div> -->
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Callback modal -->
+  <div id="callbackModal" class="modal hide" aria-hidden="true">
+    <div class="modal-body">
+      <h3>Request a Callback</h3>
+      <p>Tell us a number and preferred time. We will call you back.</p>
+      <div class="form-group">
+        <label for="cbPhone">Phone *</label>
+        <input id="cbPhone" type="tel" placeholder="+91XXXXXXXXXX" />
+      </div>
+      <div class="form-group">
+        <label for="cbTime">Preferred time</label>
+        <input id="cbTime" type="datetime-local" />
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button id="cbSubmit" class="book-btn">Request</button>
+        <button id="cbCancel" class="submit-btn" style="background:#fff;color:var(--primary);border:1px solid #e2e8f0">Cancel</button>
+      </div>
+      <div id="cbMessage" class="form-message" style="margin-top:10px"></div>
+    </div>
+  </div>
+
+<!-- Footer -->
+     <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>About Us</h3>
+            <p>
+              TravelX is your trusted travel partner, offering unforgettable
+              experiences and journeys to the world's most amazing destinations.
+              Let us make your travel dreams come true.
+            </p>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">📘</a>
+              <a href="#" aria-label="Instagram">📷</a>
+              <a href="#" aria-label="Twitter">🐦</a>
+              <a href="#" aria-label="Youtube">📺</a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <nav class="footer-nav">
+              <a href="index.html">Home</a>
+              <a href="about.html">About</a>
+              <a href="packages.html">Packages</a>
+              <a href="destinations.html">Destinations</a>
+              <a href="booking.html">Booking</a>
+              <a href="contact.html">Contact</a>
+              <a href="auth.html" class="nav-link" id="authLink">Login</a>
+            </nav>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <div class="contact-info">
+              <p>📞 +1 (555) 123-4567</p>
+              <p>✉️ info@TravelX.com</p>
+              <p>📍 123 Travel Street, INDIA 10001</p>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 TravelX. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+  <script src="script.js"></script>
+  <script>
+    /* contact.js — interactive Contact page behavior */
+
+/* Helpers */
+// const $ = (sel, ctx=document) => ctx.querySelector(sel);
+// const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+// const LS_KEYS = {
+//   contacts: 'wlx_contacts',
+//   contact_requests: 'wlx_contact_requests',
+//   current: 'wlx_current_user'
+// };
+function getJSON(k, fallback = []) { try { return JSON.parse(localStorage.getItem(k)) ?? fallback; } catch(e){ return fallback; } }
+function setJSON(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+/* Setup nav/menu/auth */
+function setupNav(){
+  const btn = $('#mobileMenuBtn'), menu = $('#navMenu');
+  if (btn && menu) btn.addEventListener('click', ()=> menu.classList.toggle('active'));
+
+  // Set active link according to current path
+  $$('.nav-link').forEach(a => {
+    const href = a.getAttribute('href');
+    if (location.pathname.endsWith(href) || (href === 'contact.html' && location.pathname.endsWith('contact.html'))) {
+      a.classList.add('active');
+    } else {
+      a.classList.remove('active');
+    }
+  });
+
+  // Show auth link state
+  const auth = $('#authLink');
+  const cur = getJSON(LS.current, null);
+  if (auth) {
+    if (cur) {
+      auth.textContent = `Hi, ${cur.name.split(' ')[0]}`;
+      auth.classList.add('user');
+      auth.href = '#';
+      auth.addEventListener('click', (e)=> { e.preventDefault(); if (confirm('Log out?')) { localStorage.removeItem(LS.current); location.reload(); } });
+    } else {
+      auth.textContent = 'Login';
+      auth.href = 'auth.html';
+    }
+  }
+}
+
+/* Contact form handling */
+function setupContactForm(){
+  const form = $('#contactForm');
+  const msgBox = $('#contactMessage');
+  const attach = $('#attach'), attachName = $('#attachName');
+  const msg = $('#message'), msgCount = $('#msgCount');
+
+  // char counter
+  msg.addEventListener('input', ()=> {
+    msgCount.textContent = `${msg.value.length} / 1000`;
+  });
+
+  // file preview (just show file name)
+  attach.addEventListener('change', ()=> {
+    const f = attach.files[0];
+    attachName.textContent = f ? `Attached: ${f.name}` : '';
+  });
+
+  $('#clearForm').addEventListener('click', ()=> {
+    form.reset();
+    attachName.textContent = '';
+    msgCount.textContent = '0 / 1000';
+    $$('.error-message').forEach(e => e.textContent = '');
+    msgBox.textContent = '';
+    msgBox.className = 'form-message';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // clear errors
+    $$('.error-message').forEach(el => el.textContent = '');
+
+    const name = $('#cname').value.trim();
+    const email = $('#cemail').value.trim();
+    const phone = $('#cphone').value.trim();
+    const subject = $('#subject').value;
+    const message = $('#message').value.trim();
+    const preferred = $('#preferredContact').value;
+    const attached = attach.files[0] ? attach.files[0].name : null;
+
+    let ok = true;
+    if (!name) { $('#err-cname').textContent = 'Name is required.'; ok = false; }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('#err-cemail').textContent = 'Valid email required.'; ok = false; }
+    if (!phone || !/^\+?\d{7,15}$/.test(phone)) { $('#err-cphone').textContent = 'Valid phone required.'; ok = false; }
+    if (!subject) { $('#err-subject').textContent = 'Please choose a subject.'; ok = false; }
+    if (!message || message.length < 6) { $('#err-message').textContent = 'Please enter a short message (min 6 chars).'; ok = false; }
+
+    if (!ok) { msgBox.textContent = 'Please fix the errors above.'; msgBox.className = 'form-message error'; return; }
+
+    // save
+    const list = getJSON(LS.contacts, []);
+    const payload = {
+      id: `C-${Date.now().toString(36).slice(-8).toUpperCase()}`,
+      name, email, phone, subject, message, attached,
+      preferred, createdAt: new Date().toISOString()
+    };
+    list.unshift(payload);
+    setJSON(LS.contacts, list);
+
+    msgBox.textContent = `Thanks, ${name.split(' ')[0]} — we received your message (ID: ${payload.id}). We'll respond soon.`;
+    msgBox.className = 'form-message success';
+
+    form.reset();
+    attachName.textContent = '';
+    msgCount.textContent = '0 / 1000';
+    // optionally scroll to top of message
+    msgBox.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+}
+
+/* Callback modal */
+function setupCallback(){
+  const modal = $('#callbackModal'), cbOpen = $('#requestCallbackBtn'), cbCancel = $('#cbCancel'), cbSubmit = $('#cbSubmit'), cbPhone = $('#cbPhone'), cbTime = $('#cbTime'), cbMessage = $('#cbMessage');
+
+  function open() { modal.classList.remove('hide'); modal.setAttribute('aria-hidden','false'); }
+  function close() { modal.classList.add('hide'); modal.setAttribute('aria-hidden','true'); cbMessage.textContent = ''; cbPhone.value=''; cbTime.value=''; }
+
+  if (cbOpen) cbOpen.addEventListener('click', open);
+  if (cbCancel) cbCancel.addEventListener('click', close);
+
+  if (cbSubmit) cbSubmit.addEventListener('click', ()=> {
+    const phone = cbPhone.value.trim();
+    if (!phone || !/^\+?\d{7,15}$/.test(phone)) { cbMessage.textContent = 'Enter a valid phone number.'; cbMessage.className='form-message error'; return; }
+    const list = getJSON(LS.contact_requests, []);
+    list.push({ phone, at: cbTime.value || null, createdAt: new Date().toISOString() });
+    setJSON(LS.contact_requests, list);
+    cbMessage.textContent = 'Callback requested — we will contact you shortly.';
+    cbMessage.className = 'form-message success';
+    setTimeout(close, 1200);
+  });
+}
+
+/* Copy address */
+function setupCopyAddress(){
+  const copyBtn = $('#copyAddress');
+  if (!copyBtn) return;
+  copyBtn.addEventListener('click', async ()=> {
+    const address = 'Deloitte Tower, 12 Travel Street, Connaught Place, New Delhi, 110001';
+    try {
+      await navigator.clipboard.writeText(address);
+      copyBtn.textContent = 'Copied ✓';
+      setTimeout(()=> copyBtn.textContent = 'Copy address', 1200);
+    } catch(e) {
+      alert('Copy not supported — please select and copy manually.');
+    }
+  });
+}
+
+/* Office hours status (simple) */
+function showOfficeStatus(){
+  const statusEl = $('#officeStatus');
+  if (!statusEl) return;
+  // office hours Mon-Sat 09:30 - 18:30 local time
+  const now = new Date();
+  const day = now.getDay(); // Sunday=0..Saturday=6
+  const isClosedDay = (day === 0); // Sunday closed
+  const hrs = now.getHours(), mins = now.getMinutes();
+  const t = hrs + mins/60;
+  const open = !isClosedDay && t >= 9.5 && t < 18.5;
+  statusEl.textContent = open ? 'Open now — we are available' : 'Currently closed — we will respond during office hours';
+  statusEl.style.color = open ? 'var(--success)' : 'var(--gray)';
+}
+
+/* WhatsApp button */
+function setupWhatsApp(){
+  const w = $('#whatsappBtn');
+  if (!w) return;
+  w.addEventListener('click', ()=> {
+    const text = encodeURIComponent('Hi, I need help with a booking. My name is _____ and I am contacting from the website.');
+    // opens whatsapp web or phone
+    window.open(`https://wa.me/919876543210?text=${text}`, '_blank');
+  });
+}
+
+/* FAQ accordion + search */
+const FAQS = [
+  {q:'How long does it take to receive a booking confirmation?', a:'For most packages we send an immediate confirmation email after payment. If you request manual confirmation, allow up to 24 hours.'},
+  {q:'What is your cancellation policy?', a:'Cancellation rules vary by package. Many packages offer free cancellation up to 14 days before travel. Check the package terms or contact us.'},
+  {q:'Do you arrange travel insurance?', a:'Yes — we offer optional travel insurance add-ons for many packages. You can request it during booking or via contact.'},
+  {q:'Can I book for large groups?', a:'Yes. For groups (10+), contact our Group Sales team for special pricing and custom itineraries.'},
+  {q:'Do you provide visa assistance?', a:'We can provide general guidance and recommend visa partners, but visa issuance is handled by the destination country authorities.'},
+  {q:'What payment methods do you accept?', a:'We accept card payments, bank transfers and (on request) corporate invoicing. Payment methods depend on the package and promotions.'}
+];
+
+function renderFaqs(){
+  const wrap = $('#faqList');
+  if (!wrap) return;
+
+  wrap.innerHTML = FAQS.map((f, i) => `
+    <div class="faq-item" data-idx="${i}">
+      <div class="faq-q">
+        <span class="faq-question-text">${f.q}</span>
+        <span class="faq-toggle">+</span>
+      </div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+
+  // toggle open/close
+  $$('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const toggle = item.querySelector('.faq-toggle');
+
+    q.addEventListener('click', ()=> {
+      item.classList.toggle('open');
+      toggle.textContent = item.classList.contains('open') ? '−' : '+';
+    });
+  });
+
+  // search
+  $('#faqSearch').addEventListener('input', (e)=>{
+    const term = e.target.value.trim().toLowerCase();
+
+    $$('.faq-item').forEach(item => {
+      const idx = Number(item.dataset.idx);
+      const f = FAQS[idx];
+      const match = f.q.toLowerCase().includes(term) || f.a.toLowerCase().includes(term);
+
+      item.style.display = match ? '' : 'none';
+
+      const qEl = item.querySelector('.faq-question-text');
+      if (term && match) {
+        qEl.innerHTML = f.q.replace(new RegExp(`(${escapeRegExp(term)})`, 'ig'), '<span class="faq-highlight">$1</span>');
+      } else {
+        qEl.textContent = f.q;
+      }
+    });
+  });
+}
+
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/* Init */
+document.addEventListener('DOMContentLoaded', ()=> {
+  setupNav();
+  setupContactForm();
+  setupCallback();
+  setupCopyAddress();
+  setupWhatsApp();
+  renderFaqs();
+  showOfficeStatus();
+  document.getElementById('currentYear').textContent = new Date().getFullYear();
+});
+
+  </script>
+</body>
+</html>
